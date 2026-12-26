@@ -3,202 +3,212 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OnlyFarm × PoE 2 Price Lens</title>
-  <meta name="description" content="Overlay de pricing intelligent pour Path of Exile 2 : Ctrl+C instantané, Ghost HUD, Rituel, Regex Waystones & Tablettes, Économie OnlyFarm." />
+  <title>OnlyFarm × PoE 2 Price Lens (Bêta)</title>
+  <meta name="description" content="Outil communautaire Path of Exile 2 : estime un loot en un Ctrl+C, évite les faux prix, classe ton Rituel et trie tes Pierres & Tablettes en jeu." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #141414;
-      --surface: #181818;
-      --surface-2: #1E1E1E;
-      --border: #2C2C2C;
-      --text: #FFFFFF;
-      --muted: #A8A8A8;
-      --accent: #E6458A;
-      --accent-2: #22D3EE;
-      --ok: #34D399;
-      --warn: #FBBF24;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 80% -10%, rgba(230,69,138,0.14), transparent 42%),
-                  radial-gradient(circle at 10% 10%, rgba(34,211,238,0.08), transparent 38%),
-                  var(--bg);
-      color: var(--text);
-      font-family: "Inter", system-ui, sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.15rem; }
-    .badge {
-      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
-      color: var(--accent); border: 1px solid var(--accent);
-      padding: 2px 8px; border-radius: 999px;
-    }
-    .nav-link { color: var(--accent-2); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .nav-link:hover { text-decoration: underline; }
-    .hero { padding: 56px 0 36px; text-align: center; }
-    .hero h1 {
-      font-family: "Chakra Petch", sans-serif; font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.1; margin-bottom: 16px;
-    }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 28px; font-size: 1.05rem; }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 10px; text-decoration: none;
-      font-weight: 700; font-size: 0.95rem; transition: transform .12s ease, opacity .12s ease;
-    }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-primary { background: var(--accent); color: #140B10; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .meta {
-      margin-top: 16px; font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem; color: var(--ok);
-    }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px; margin-top: 40px;
-    }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px;
-    }
-    .card h3 {
-      font-family: "Chakra Petch", sans-serif; font-size: 1.05rem;
-      margin-bottom: 8px; color: var(--text);
-    }
-    .card h3 .dot { color: var(--accent); margin-right: 6px; }
-    .card p { color: var(--muted); font-size: 0.9rem; }
-    .section {
-      margin-top: 40px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 24px;
-    }
-    .section h2 { font-family: "Chakra Petch", sans-serif; font-size: 1.3rem; margin-bottom: 12px; color: var(--accent-2); }
-    .steps { list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 0.94rem; }
-    .steps strong { color: var(--text); }
-    .safe {
-      margin-top: 18px; padding: 12px 14px; border-radius: 8px;
-      background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3);
-      color: var(--ok); font-size: 0.88rem;
-    }
-    footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      color: var(--muted); font-size: 0.82rem;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
+    :root { --bg:#131416; --s1:#1B1D21; --s2:#23262C; --bd:#2F333B; --ink:#F5F5F7; --muted:#9DA3AE; --pink:#E6458A; --ok:#34D399; --warn:#FBBF24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:"Inter",sans-serif; line-height:1.5; }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 22px 72px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--bd); }
+    .brand { display:flex; align-items:center; gap:10px; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.1rem; }
+    .beta { font-family:"JetBrains Mono",monospace; font-size:.68rem; color:var(--warn); border:1px solid rgba(251,191,36,.45); background:rgba(251,191,36,.1); padding:2px 8px; border-radius:4px; }
+    header nav { display:flex; gap:18px; font-size:.88rem; }
+    header nav a { color:var(--muted); text-decoration:none; }
+    header nav a:hover { color:var(--ink); }
+
+    .hero { text-align:center; padding:54px 0 36px; }
+    h1 { font-family:"Chakra Petch",sans-serif; font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.08; letter-spacing:-.01em; }
+    h1 span { color:var(--pink); }
+    .hero p { color:var(--muted); max-width:620px; margin:16px auto 28px; font-size:1.02rem; }
+    .cta { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .btn-main { background:var(--pink); color:#140B10; padding:13px 24px; border-radius:8px; text-decoration:none; font-weight:700; font-size:.94rem; }
+    .btn-main:hover { filter:brightness(1.08); }
+    .btn-sub { background:var(--s1); color:var(--ink); border:1px solid var(--bd); padding:13px 20px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.92rem; }
+    .btn-sub:hover { border-color:#4B515E; }
+    .meta { margin-top:14px; font-family:"JetBrains Mono",monospace; font-size:.76rem; color:var(--ok); }
+
+    .showcase { margin-top:34px; background:var(--s1); border:1px solid var(--bd); border-radius:12px; overflow:hidden; }
+    .tab-bar { display:flex; gap:6px; padding:10px 12px; background:#16181C; border-bottom:1px solid var(--bd); overflow-x:auto; }
+    .tab-btn { background:transparent; color:var(--muted); border:1px solid transparent; padding:7px 14px; border-radius:6px; font-size:.86rem; font-weight:600; cursor:pointer; white-space:nowrap; }
+    .tab-btn.active { background:var(--s2); color:var(--ink); border-color:var(--bd); }
+    .pane { display:none; padding:28px; }
+    .pane.active { display:grid; grid-template-columns:1fr 1.1fr; gap:28px; align-items:center; }
+    .pane h2 { font-family:"Chakra Petch",sans-serif; font-size:1.6rem; margin-bottom:10px; }
+    .pane p { color:var(--muted); font-size:.96rem; margin-bottom:14px; }
+    .pane ul { list-style:none; display:grid; gap:7px; font-size:.9rem; color:var(--ink); }
+    .pane ul li::before { content:"• "; color:var(--pink); font-weight:700; }
+
+    .mock { background:#111214; border:1px solid var(--bd); border-radius:8px; padding:18px; font-family:"JetBrains Mono",monospace; font-size:.82rem; }
+    .mock-head { color:var(--pink); font-size:.7rem; letter-spacing:.08em; margin-bottom:10px; }
+    .mock-line { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #202328; gap:12px; }
+    .mock-line:last-child { border-bottom:none; }
+    .good { color:var(--ok); } .warn { color:var(--warn); } .muted { color:var(--muted); }
+
+    .trust { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+    .tcard { background:var(--s1); border:1px solid var(--bd); border-radius:10px; padding:18px 20px; }
+    .tcard strong { display:block; font-size:.96rem; margin-bottom:4px; }
+    .tcard span { color:var(--muted); font-size:.86rem; }
+
+    footer { margin-top:44px; padding-top:20px; border-top:1px solid var(--bd); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:.82rem; }
+    footer a { color:var(--pink); text-decoration:none; }
+    @media (max-width:820px) { .pane.active, .trust { grid-template-columns:1fr; } header nav { display:none; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">
-        <span>ONLYFARM <span style="color:var(--accent)">×</span> PRICE LENS</span>
-        <span class="badge" id="ver-badge">Dernière version…</span>
-      </div>
-      <a class="nav-link" href="https://onlyfarm.ing" target="_blank" rel="noopener">onlyfarm.ing ↗</a>
+      <div class="brand">ONLYFARM <span style="color:var(--pink)">×</span> PRICE LENS <span class="beta">BÊTA</span></div>
+      <nav>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener">Versions</a>
+        <a href="https://onlyfarm.ing" target="_blank" rel="noopener">onlyfarm.ing ↗</a>
+      </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <h1>Estime tes loots PoE 2<br />en un seul <span>Ctrl+C</span></h1>
-        <p>
-          Overlay léger et conforme aux règles Path of Exile 2 : prix réel pondéré, détection anti-price-fix,
-          Ghost HUD click-through en jeu, mode Rituel en lot, générateur de Regex Waystones &amp; Tablettes (FR/EN)
-          et cours live OnlyFarm.ing.
-        </p>
-        <div class="cta-row">
-          <a id="dl-win" class="btn btn-primary" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">
-            ⬇ Télécharger Windows (.zip)
-          </a>
-          <a id="dl-linux" class="btn btn-secondary" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">
-            ⬇ Linux (.tar.gz)
-          </a>
-          <a id="all-rel" class="btn btn-secondary" href="https://github.com/ndabene/poe2-price-overlay-releases/releases">
-            Toutes les versions
-          </a>
-        </div>
-        <div class="meta" id="release-meta">Chargement des informations de la dernière release…</div>
-      </section>
+    <section class="hero">
+      <h1>Tout pour vendre mieux<br />sur <span>Path of Exile 2</span></h1>
+      <p>Un outil communautaire pour estimer un loot en un Ctrl+C, éviter les faux prix, classer ton Rituel et trier tes Pierres &amp; Tablettes en jeu.</p>
+      <div class="cta">
+        <a data-dl="win" class="btn-main" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">Télécharger Windows (.zip)</a>
+        <a data-dl="linux" class="btn-sub" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">Linux (.tar.gz)</a>
+      </div>
+      <div class="meta" data-meta>Bêta ouverte • Windows &amp; Linux • Mise à jour en 1 clic</div>
+    </section>
 
-      <section class="grid">
-        <article class="card">
-          <h3><span class="dot">◆</span>Prix réel pondéré &amp; Anti-Price-Fix</h3>
-          <p>Normalisation multi-devises, sur-pondération Instant Buyout &amp; fraîcheur, détection automatique des offres appâts et jauge de potentiel de vente (0–100).</p>
-        </article>
-        <article class="card">
-          <h3><span class="dot">◆</span>Ghost HUD click-through</h3>
-          <p>Affichage flottant discret au curseur sans voler le focus en jeu. Lit uniquement le presse-papiers.</p>
-        </article>
-        <article class="card">
-          <h3><span class="dot">◆</span>Brut → Fini &amp; Craft Bases</h3>
-          <p>Projette le gain potentiel d’une arme/armure après qualité 20 % et runes, et détecte les bases Exceptional / Fracturées.</p>
-        </article>
-        <article class="card">
-          <h3><span class="dot">◆</span>Mode Rituel en lot</h3>
-          <p>Enchaîne les Ctrl+C dans l’autel : chaque récompense est classée par valeur avec total estimé.</p>
-        </article>
-        <article class="card">
-          <h3><span class="dot">◆</span>Regex Waystones &amp; Tablettes</h3>
-          <p>Générateur FR / EN / FR+EN avec seuil de rareté, affixes recherchés et filtre dédié pour les 8 types de Tablettes.</p>
-        </article>
-        <article class="card">
-          <h3><span class="dot">◆</span>Économie &amp; Builds OnlyFarm</h3>
-          <p>14 catégories du Marché d’échange d’Alva sans consommer le quota GGG + accès rapide aux builds communauté.</p>
-        </article>
-      </section>
+    <section class="showcase">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="est">Estimation</button>
+        <button class="tab-btn" data-tab="hud">Bandeau en jeu</button>
+        <button class="tab-btn" data-tab="rit">Rituel</button>
+        <button class="tab-btn" data-tab="reg">Filtres coffre</button>
+        <button class="tab-btn" data-tab="eco">Économie</button>
+      </div>
 
-      <section class="section">
-        <h2>Démarrage rapide</h2>
-        <ol class="steps">
-          <li><strong>1.</strong> Télécharge l’archive Windows et extrais <code>PoE2PriceLens.exe</code>.</li>
-          <li><strong>2.</strong> Lance l’application, puis survole un objet dans PoE 2 et appuie sur <strong>Ctrl+C</strong> (ou <strong>Ctrl+Alt+C</strong> sur les Rares pour voir les paliers T1/T2).</li>
-          <li><strong>3.</strong> Les mises à jour futures sont détectées automatiquement en 1 clic depuis l’application.</li>
-        </ol>
-        <div class="safe">
-          ✓ 100 % conforme PoE 2 : lecture du presse-papiers uniquement — aucune lecture mémoire, aucune injection, aucune automatisation d’entrées.
+      <div class="pane active" id="pane-est">
+        <div>
+          <h2>Le vrai prix, tout de suite</h2>
+          <p>Copie n’importe quel objet dans PoE 2 : Price Lens compare aux offres actives, écarte les pièges et te dit s’il se vend vite.</p>
+          <ul>
+            <li>Détection des fausses annonces à bas prix</li>
+            <li>Fourchette min / prix conseillé / max</li>
+            <li>Estimation du gain après qualité 20 % et runes</li>
+          </ul>
         </div>
-      </section>
-    </main>
+        <div class="mock">
+          <div class="mock-head">ESTIMATION • CTRL+C</div>
+          <div class="mock-line"><span>Arbalète de siège (Rare)</span><span class="warn">ilvl 81</span></div>
+          <div class="mock-line"><span>Prix conseillé</span><span class="good">1,8 div (≈ 518 ex)</span></div>
+          <div class="mock-line"><span>Demande estimée</span><span class="good">84 / 100 — Rapide</span></div>
+          <div class="mock-line"><span>Alerte marché</span><span class="warn">2 appâts à 5 ex ignorés</span></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-hud">
+        <div>
+          <h2>Un regard sans quitter ta map</h2>
+          <p>Le bandeau flottant apparaît juste à côté du curseur puis disparaît dès que tu bouges ta souris.</p>
+          <ul>
+            <li>Ne bloque jamais les clics en jeu</li>
+            <li>Affiche le prix, les équivalents et le potentiel de vente</li>
+            <li>Désactivable en un clic dans la barre du haut</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-head">BANDEAU FLOTTANT • EN JEU</div>
+          <div class="mock-line"><span>Greatsword (+4 Mêlée)</span><span class="good">Vente rapide</span></div>
+          <div class="mock-line"><span>Valeur estimée</span><span class="good">~3,2 div</span></div>
+          <div class="mock-line"><span>Pièges détectés</span><span class="muted">Aucun</span></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-rit">
+        <div>
+          <h2>Ne rate plus la bonne récompense</h2>
+          <p>Survole les objets de l’autel de Rituel avec Ctrl+C : tout est estimé en file d’attente et classé du plus cher au moins utile.</p>
+          <ul>
+            <li>Tri automatique par valeur</li>
+            <li>Total cumulé de ta session</li>
+            <li>Alerte sonore optionnelle à chaque ajout</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-head">RITUEL • 3 OBJETS SCANNÉS</div>
+          <div class="mock-line"><span>#1 Orbe fissurant</span><span class="good">2,7 div</span></div>
+          <div class="mock-line"><span>#2 Amulette rare T1</span><span class="warn">65 ex</span></div>
+          <div class="mock-line"><span>#3 Bottes ordinaires</span><span class="muted">Sous le seuil</span></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-reg">
+        <div>
+          <h2>Trie tes Waystones &amp; Tablettes</h2>
+          <p>Coche les bonus que tu veux garder, copie le filtre et colle-le directement dans la recherche de ton coffre en jeu.</p>
+          <ul>
+            <li>Fonctionne en français, en anglais ou les deux</li>
+            <li>Filtre dédié pour chacun des 8 types de Tablettes</li>
+            <li>Ne surligne que les vrais affixes, pas l’en-tête</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-head">FILTRE COFFRE • FR + EN</div>
+          <div class="mock-line"><span>Tablette de Rituel + Rareté</span><span class="good">82 / 250 car.</span></div>
+          <div class="mock-line"><span>Waystones Rareté ≥ 80%</span><span class="good">58 / 250 car.</span></div>
+          <div class="mock-line"><span>Action</span><span class="warn">Copier → Coller en jeu</span></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-eco">
+        <div>
+          <h2>Le marché OnlyFarm sous les yeux</h2>
+          <p>Retrouve les prix et variations sur 7 jours des monnaies, essences, fragments, runes et présages tout au long de la ligue.</p>
+          <ul>
+            <li>14 catégories couvertes</li>
+            <li>Affichage en Divine, Chaos, Exalted ou adaptatif</li>
+            <li>Accès direct aux builds communauté OnlyFarm</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="mock-head">ÉCONOMIE • ONLYFARM.ING</div>
+          <div class="mock-line"><span>Miroir de Kalandra</span><span class="good">2 000 div</span></div>
+          <div class="mock-line"><span>Orbe fissurant</span><span class="good">2,7 div (+11%)</span></div>
+          <div class="mock-line"><span>Orbe du chaos</span><span class="muted">25 / div (+6%)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="tcard"><strong>Lecture du presse-papiers uniquement</strong><span>Aucune lecture mémoire, aucune injection, aucune automatisation en jeu.</span></div>
+      <div class="tcard"><strong>Outil communautaire en bêta</strong><span>Fait par et pour les joueurs. Mises à jour détectées en 1 clic dans l’app.</span></div>
+      <div class="tcard"><strong>Windows &amp; Linux</strong><span>Téléchargement direct sans installation compliquée.</span></div>
+    </section>
 
     <footer>
-      <span>OnlyFarm × PoE 2 Price Lens — Outil communautaire non affilié à Grinding Gear Games.</span>
+      <span>OnlyFarm × PoE 2 Price Lens — outil communautaire non affilié à Grinding Gear Games.</span>
       <a href="https://onlyfarm.ing" target="_blank" rel="noopener">onlyfarm.ing</a>
     </footer>
   </div>
-
   <script>
-    const REPO = "ndabene/poe2-price-overlay-releases";
-    fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        if (!data || !data.tag_name) {
-          document.getElementById("ver-badge").textContent = "Releases";
-          document.getElementById("release-meta").textContent = "Consulte les releases GitHub pour télécharger.";
-          return;
-        }
-        document.getElementById("ver-badge").textContent = data.tag_name;
-        const win = (data.assets || []).find((a) => /windows.*\.zip$/i.test(a.name));
-        const lin = (data.assets || []).find((a) => /linux.*\.tar\.gz$/i.test(a.name));
-        if (win) document.getElementById("dl-win").href = win.browser_download_url;
-        if (lin) document.getElementById("dl-linux").href = lin.browser_download_url;
-        const d = data.published_at ? new Date(data.published_at).toLocaleDateString("fr-FR") : "";
-        document.getElementById("release-meta").textContent =
-          `Version ${data.tag_name}${d ? " • publiée le " + d : ""}`;
-      })
-      .catch(() => {
-        document.getElementById("ver-badge").textContent = "Releases";
-        document.getElementById("release-meta").textContent = "";
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("pane-" + btn.dataset.tab).classList.add("active");
       });
+    });
+    fetch("https://api.github.com/repos/ndabene/poe2-price-overlay-releases/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.tag_name) return;
+        const win = (d.assets || []).find(a => /windows.*\.zip$/i.test(a.name));
+        const lin = (d.assets || []).find(a => /linux.*\.tar\.gz$/i.test(a.name));
+        if (win) document.querySelectorAll('[data-dl="win"]').forEach(el => el.href = win.browser_download_url);
+        if (lin) document.querySelectorAll('[data-dl="linux"]').forEach(el => el.href = lin.browser_download_url);
+        document.querySelectorAll("[data-meta]").forEach(el => el.textContent = `Bêta ${d.tag_name} • Windows & Linux • Mise à jour en 1 clic`);
+      }).catch(() => {});
   </script>
 </body>
 </html>
