@@ -73,9 +73,8 @@
       <p>Un outil communautaire pour estimer un loot en un Ctrl+C, éviter les faux prix, classer ton Rituel et trier tes Pierres &amp; Tablettes en jeu.</p>
       <div class="cta">
         <a data-dl="win" class="btn-main" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">Télécharger Windows (.zip)</a>
-        <a data-dl="linux" class="btn-sub" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">Linux (.tar.gz)</a>
       </div>
-      <div class="meta" data-meta>Bêta ouverte • Windows &amp; Linux • Mise à jour en 1 clic</div>
+      <div class="meta" data-meta>Bêta ouverte • Windows • Mise à jour en 1 clic</div>
     </section>
 
     <section class="showcase">
@@ -202,7 +201,7 @@
     <section class="trust">
       <div class="tcard"><strong>Lecture du presse-papiers uniquement</strong><span>Aucune lecture mémoire, aucune injection, aucune automatisation en jeu.</span></div>
       <div class="tcard"><strong>Outil communautaire en bêta</strong><span>Fait par et pour les joueurs. Mises à jour détectées en 1 clic dans l’app.</span></div>
-      <div class="tcard"><strong>Windows &amp; Linux</strong><span>Téléchargement direct sans installation compliquée.</span></div>
+      <div class="tcard"><strong>Windows</strong><span>Téléchargement direct sans installation compliquée.</span></div>
     </section>
 
     <footer>
@@ -224,10 +223,8 @@
       .then(d => {
         if (!d || !d.tag_name) return;
         const win = (d.assets || []).find(a => /windows.*\.zip$/i.test(a.name));
-        const lin = (d.assets || []).find(a => /linux.*\.tar\.gz$/i.test(a.name));
         if (win) document.querySelectorAll('[data-dl="win"]').forEach(el => el.href = win.browser_download_url);
-        if (lin) document.querySelectorAll('[data-dl="linux"]').forEach(el => el.href = lin.browser_download_url);
-        document.querySelectorAll("[data-meta]").forEach(el => el.textContent = `Bêta ${d.tag_name} • Windows & Linux • Mise à jour en 1 clic`);
+        document.querySelectorAll("[data-meta]").forEach(el => el.textContent = `Bêta ${d.tag_name} • Windows • Mise à jour en 1 clic`);
       }).catch(() => {});
   </script>
 </body>
