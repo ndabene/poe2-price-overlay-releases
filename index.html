@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OnlyFarm × PoE 2 Price Lens — v1.0.0</title>
+  <title>OnlyFarm × PoE 2 Price Lens</title>
   <meta name="description" content="Compagnon Windows pour Path of Exile 2 : estime un objet en un Ctrl+C, alertes audio PoE sur Waystones, Sekhemas, Regex coffre, Économie Alva et tutoriels complets." />
   <link rel="icon" href="assets/onlyfarm_logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -602,7 +602,7 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Application Windows • Path of Exile 2 • v1.0.0</div>
+          <div class="eyebrow">Application Windows • Path of Exile 2 • <span data-ver>v1.0.2</span></div>
           <h1>Estime tes loots en jeu, sans quitter ta map.</h1>
           <p class="hero-copy">
             Copie un objet dans PoE 2 avec <span class="kbd">Ctrl+C</span> : Price Lens compare jusqu’à 30 annonces actives du Trade officiel, écarte les offres appâts, alerte sur les Waystones dangereuses avec des sons style PoE et regroupe tous tes outils de farm dans 4 univers clairs.
@@ -610,7 +610,7 @@
           <div class="hero-actions">
             <a class="btn-primary" data-dl="win" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">Télécharger pour Windows (.zip)</a>
             <a class="link-secondary" href="tutos/index.html">Guides &amp; Tutoriels →</a>
-            <a class="link-secondary" data-notes href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest" target="_blank" rel="noopener">Notes v1.0.0</a>
+            <a class="link-secondary" data-notes href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest" target="_blank" rel="noopener">Notes <span data-ver>v1.0.2</span></a>
           </div>
           <div class="hero-meta" data-meta>v1.0.2 • Windows x64 • Portable (sans installation) • MAJ en 1 clic</div>
         </div>
@@ -623,7 +623,7 @@
 
           <div class="hud-card">
             <div class="hud-head">
-              <span class="tag">PRICE LENS • v1.0.0</span>
+              <span class="tag">PRICE LENS • <span data-ver>v1.0.2</span></span>
               <span>+1P / 1S LIBRE</span>
             </div>
             <div class="hud-body">
@@ -658,7 +658,7 @@
 
     <section class="section" id="fonctionnalites">
       <div class="section-head">
-        <h2>Fonctionnalités v1.0.0</h2>
+        <h2>Fonctionnalités</h2>
         <span class="section-kicker">6 pôles intégrés • 4 univers</span>
       </div>
 
@@ -678,7 +678,7 @@
           <ul class="clean-list">
             <li>Menu <code>⚙ Trade</code> : regroupement <code>collapse</code>, âge max, statut &amp; devise</li>
             <li>Bascules 1-clic : <code>Base ↔ Catégorie</code>, <code>Base nue</code>, <code>Sans runes</code></li>
-            <li>Seuils <code>Min</code> perso, filtre <code>Préfixe/Suffixe libre</code> &amp; tooltips complets</li>
+            <li>Seuils <code>Min</code> perso, filtre <code>Préfixe/Suffixe libre</code> &amp; cartes PoE 2 (icônes officielles + clic <code>▾ Détails</code>)</li>
             <li>Normalisation Q20 / eDPS, détection <code>Mirrored</code> / <code>Sanctified</code> &amp; <code>Brut → Fini</code></li>
           </ul>
           <a class="tuto-inline-link" href="tutos/estimation-prix.html">Lire le tuto Estimation →</a>
@@ -701,6 +701,7 @@
             <li>Overlay interactif sans vol de focus (maintien au survol &amp; croix ✕)</li>
             <li>Bandeau <code>⛔ MAP DANGER</code> instantané avant la barre supérieure</li>
             <li>Filtrage des affixes T1/T2 synchronisé avec l’onglet Estimation</li>
+            <li>Cartes d’aperçu PoE 2 avec icônes officielles GGG au survol des annonces</li>
             <li>Compactage automatique sous le seuil <code>Masquer sous</code></li>
           </ul>
           <a class="tuto-inline-link" href="tutos/ghost-hud.html">Lire le tuto Ghost HUD →</a>
@@ -969,6 +970,10 @@
           document.querySelectorAll("[data-ver]").forEach((el) => {
             el.textContent = d.tag_name;
           });
+          try {
+            sessionStorage.setItem("poe2_pl_latest_tag", d.tag_name);
+            sessionStorage.setItem("poe2_pl_latest_ts", String(Date.now()));
+          } catch (_) {}
           const sizePart = win && win.size
             ? ` • ${(win.size / (1024 * 1024)).toFixed(1).replace(".", ",")} Mo`
             : "";
