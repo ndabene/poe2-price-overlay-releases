@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutoriels — OnlyFarm × PoE 2 Price Lens v1.0.0</title>
+  <meta name="description" content="Hub des tutoriels pas à pas de OnlyFarm × PoE 2 Price Lens v1.0.0 : estimation, Ghost HUD, Map Check audio PoE, Regex coffre, Sekhemas, économie Alva et outils." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+        <a href="https://onlyfarm.ing" target="_blank" rel="noopener" class="hide-sm">onlyfarm.ing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span class="sep">/</span>
+      <span>Tutoriels</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Documentation • Mode Tuto • v1.0.0</div>
+      <h1>Maîtrise chaque module de Price Lens.</h1>
+      <p class="tuto-lead">
+        8 guides pratiques, courts et illustrés pour configurer l’estimation anti-price-fix, le Ghost HUD, les alertes audio PoE sur Waystones, tes regex de coffre, les reliques Sekhemas et le suivi économique Alva.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-pink">8 tutoriels</span>
+        <span class="badge badge-ok">Lecture presse-papiers uniquement</span>
+        <span class="badge badge-cyan">Compatible PoE 2 FR &amp; EN</span>
+      </div>
+    </section>
+
+    <section style="padding: 36px 0; border-bottom: 1px solid var(--line);">
+      <h2>Démarrage rapide en 3 étapes</h2>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Lance la version portable</h3>
+            <p>Dézippe <code>poe2-price-lens-v1.0.0-windows-x64.zip</code> puis ouvre <code>PoE2PriceLens.exe</code>. La ligue active et les taux <code>poe2scout</code> / OnlyFarm se chargent automatiquement en arrière-plan.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Passe le jeu en Fenêtré sans bordure</h3>
+            <p>Indispensable pour que le <strong>Ghost HUD</strong> s’affiche par-dessus Path of Exile 2 sans voler le focus clavier ni bloquer tes clics en map.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Copie un objet avec <span class="kbd">Ctrl+C</span> ou <span class="kbd">Ctrl+Alt+C</span></h3>
+            <p>Privilégie <span class="kbd">Ctrl+Alt+C</span> sur les rares : Path of Exile 2 inclut les paliers d’affixes (<code>T1</code> / <code>T2</code>), préfixes/suffixes et plages de jets pour un filtrage ultra précis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 40px 0; border-bottom: 1px solid var(--line);">
+      <h2>Tous les tutoriels</h2>
+      <div class="tuto-grid">
+        <a class="tuto-card" href="estimation-prix.html">
+          <span class="tuto-card-kicker">Tuto 01 • Core</span>
+          <h3>Estimation &amp; Anti-Price-Fix</h3>
+          <p>Comprendre la fourchette, le score de confiance, <code>⚙ Trade</code>, les bascules 1-clic, les seuils <code>Min</code>, le filtre préfixe/suffixe libre et la projection <code>Brut → Fini</code>.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="ghost-hud.html">
+          <span class="tuto-card-kicker">Tuto 02 • Overlay</span>
+          <h3>Ghost HUD en jeu</h3>
+          <p>Maintien au survol sans vol de focus, paliers T1/T2 cochables, défilement des annonces, bandeau rouge <code>⛔ MAP DANGER</code> et seuil <code>Masquer sous</code>.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="map-check.html">
+          <span class="tuto-card-kicker">Tuto 03 • Audio PoE</span>
+          <h3>Map Check &amp; Sons Danger</h3>
+          <p>Configurer les 15 règles Waystones, appliquer un profil rapide et choisir entre Gong Vaal, Carillon Loot Filter, Cor Abyssal ou ton propre <code>.wav</code>.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="regex-coffre.html">
+          <span class="tuto-card-kicker">Tuto 04 • Stash</span>
+          <h3>Regex Coffre &amp; Raccourcis</h3>
+          <p>Construire des regex FR/EN/FR+EN sous 250 caractères pour Waystones et Tablettes, filtrer la corruption et sauvegarder tes requêtes favorites.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="sekhemas.html">
+          <span class="tuto-card-kicker">Tuto 05 • Reliques</span>
+          <h3>Reliques Sekhemas</h3>
+          <p>Générer en 1 clic les recherches Trade2 pré-filtrées pour les reliques moyennes (Honneur / Marchand-Boss) et petites (Vitesse / Résistance).</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="economie-alva.html">
+          <span class="tuto-card-kicker">Tuto 06 • Marché</span>
+          <h3>Économie Alva, Watchlist &amp; Farm</h3>
+          <p>Suivre les 14 catégories 0-quota GGG, lire les sparklines 7 jours, utiliser la recherche rapide, épingler ta Watchlist et calculer tes <code>div/h</code>.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="analyses-zero-quota.html">
+          <span class="tuto-card-kicker">Tuto 07 • 0 Quota</span>
+          <h3>Runes, Onctions &amp; Boss Drops</h3>
+          <p>Évaluer la rentabilité d’extraction de Runes/Noyaux, chiffrer l’onction d’une amulette, voir les drops liés d’un boss et ouvrir PoE2DB/Wiki/CoE.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+        <a class="tuto-card" href="notes-xp.html">
+          <span class="tuto-card-kicker">Tuto 08 • Outils</span>
+          <h3>Notes, XP &amp; Navigation Univers</h3>
+          <p>Maîtriser les 4 univers dépliables au survol, calculer la pénalité XP PoE 2, garder tes notes locales et comprendre la persistance des réglages.</p>
+          <span class="tuto-card-cta">Lire le guide →</span>
+        </a>
+      </div>
+    </section>
+
+    <section style="padding: 40px 0 48px;">
+      <h2>Aide-mémoire raccourcis &amp; quota API GGG</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Action / Module</th>
+            <th>Raccourci ou accès</th>
+            <th>Coût quota GGG</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Scan rapide (devises, uniques, waystones)</strong></td>
+            <td><span class="kbd">Ctrl+C</span> sur l’objet en jeu</td>
+            <td><span class="val-ok">0 POST</span> (Alva / Scout) ou <span class="val-cyan">≤ 2 POST</span> (Trade2)</td>
+          </tr>
+          <tr>
+            <td><strong>Scan détaillé avec paliers T1/T2</strong></td>
+            <td><span class="kbd">Ctrl+Alt+C</span> sur l’objet en jeu</td>
+            <td><span class="val-cyan">≤ 2 POST</span> • fetch adaptatif ≤ 30 annonces</td>
+          </tr>
+          <tr>
+            <td><strong>Map Check &amp; alertes audio PoE</strong></td>
+            <td><code>Cartographie ▾ → Map Check</code></td>
+            <td><span class="val-ok">0 requête</span> (100 % local)</td>
+          </tr>
+          <tr>
+            <td><strong>Regex Coffre &amp; raccourcis perso</strong></td>
+            <td><code>Cartographie ▾ → Regex Coffre</code></td>
+            <td><span class="val-ok">0 requête</span> (100 % local)</td>
+          </tr>
+          <tr>
+            <td><strong>Économie Alva, Sparklines &amp; Watchlist</strong></td>
+            <td><code>Marché ▾ → Économie Alva</code></td>
+            <td><span class="val-ok">0 requête</span> (OnlyFarm / poe2scout)</td>
+          </tr>
+          <tr>
+            <td><strong>Runes, Onctions, Boss Drops &amp; XP</strong></td>
+            <td>Panneau Estimation / <code>Communauté ▾ → Notes &amp; XP</code></td>
+            <td><span class="val-ok">0 requête</span> (100 % local)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      <a href="https://onlyfarm.ing" target="_blank" rel="noopener">onlyfarm.ing</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OnlyFarm × PoE 2 Price Lens</title>
-  <meta name="description" content="Compagnon Windows pour Path of Exile 2 : estime un objet en un Ctrl+C, écarte les faux prix, simule tes crafts et filtre ton coffre." />
+  <title>OnlyFarm × PoE 2 Price Lens — v1.0.0</title>
+  <meta name="description" content="Compagnon Windows pour Path of Exile 2 : estime un objet en un Ctrl+C, alertes audio PoE sur Waystones, Sekhemas, Regex coffre, Économie Alva et tutoriels complets." />
   <link rel="icon" href="assets/onlyfarm_logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +23,8 @@
       --cyan: #22D3EE;
       --emerald: #34D399;
       --gold: #E8C872;
+      --danger: #F87171;
+      --danger-bg: #2B1416;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,8 +79,9 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 0.7rem;
       font-weight: 500;
-      color: var(--muted);
-      border: 1px solid var(--line-strong);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.08);
       padding: 2px 7px;
       border-radius: 3px;
       letter-spacing: 0.02em;
@@ -95,6 +98,8 @@
       transition: color 0.15s ease;
     }
     nav a:hover { color: var(--ink); }
+    nav a.nav-accent { color: var(--pink); font-weight: 600; }
+    nav a.nav-accent:hover { color: var(--ink); }
 
     /* Hero */
     .hero {
@@ -129,7 +134,7 @@
       margin-top: 20px;
       color: var(--muted);
       font-size: 1rem;
-      max-width: 48ch;
+      max-width: 50ch;
     }
     .hero-actions {
       margin-top: 28px;
@@ -249,17 +254,32 @@
     .hud-foot .ok { color: var(--emerald); }
     .hud-foot .muted { color: var(--muted); }
 
-    .threshold-bar {
-      background: var(--surface);
-      border: 1px solid var(--line);
+    .danger-bar {
+      background: var(--danger-bg);
+      border: 1px solid rgba(248, 113, 113, 0.6);
       border-radius: 4px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
+    }
+    .danger-bar .cfg { color: var(--danger); font-weight: 600; white-space: nowrap; }
+    .danger-bar .res { color: var(--ink); text-align: right; }
+
+    .threshold-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
     }
     .threshold-bar .cfg { color: var(--pink); white-space: nowrap; }
     .threshold-bar .res { color: var(--muted); text-align: right; }
@@ -294,7 +314,7 @@
     /* Underline Tabs */
     .tablist {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       border-bottom: 1px solid var(--line);
       overflow-x: auto;
       margin-bottom: 28px;
@@ -346,6 +366,19 @@
       font-size: 0.88rem;
       color: var(--ink);
     }
+    .tuto-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.4);
+      padding-bottom: 2px;
+    }
+    .tuto-inline-link:hover { color: var(--pink); border-bottom-color: var(--pink); }
 
     /* App Panel Preview */
     .panel {
@@ -382,6 +415,7 @@
     .prow .val-ok { color: var(--emerald); white-space: nowrap; }
     .prow .val-cyan { color: var(--cyan); white-space: nowrap; }
     .prow .val-gold { color: var(--gold); white-space: nowrap; }
+    .prow .val-danger { color: var(--danger); white-space: nowrap; }
     .prow .val-muted { color: var(--muted); white-space: nowrap; }
     .regex-box {
       margin-top: 12px;
@@ -393,6 +427,12 @@
       font-size: 0.74rem;
       word-break: break-word;
     }
+    .spark {
+      display: inline-block;
+      vertical-align: middle;
+      width: 68px;
+      height: 18px;
+    }
     .kbd {
       display: inline-block;
       border: 1px solid var(--line-strong);
@@ -402,6 +442,53 @@
       padding: 1px 6px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.74rem;
+    }
+
+    /* Tutorials Grid */
+    .tuto-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .tuto-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 16px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .tuto-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+    .tuto-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pink);
+    }
+    .tuto-card h3 {
+      font-family: "Chakra Petch", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .tuto-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .tuto-card .go {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      color: var(--cyan);
     }
 
     /* Method Section */
@@ -470,6 +557,7 @@
     .footer-links {
       display: flex;
       gap: 20px;
+      flex-wrap: wrap;
     }
     .footer-links a {
       text-decoration: none;
@@ -477,11 +565,17 @@
     }
     .footer-links a:hover { color: var(--pink); }
 
+    @media (max-width: 980px) {
+      .tuto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 840px) {
       .hero { padding: 40px 0 40px; }
       .hero-grid, .pane.active, .method-grid { grid-template-columns: 1fr; gap: 28px; }
       .ledger-row { grid-template-columns: 1fr; gap: 6px; }
       nav a.hide-sm { display: none; }
+    }
+    @media (max-width: 540px) {
+      .tuto-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -491,10 +585,11 @@
       <a class="brand" href="#">
         <img src="assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
         <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
-        <span class="ver-pill" data-ver>v0.6.4</span>
+        <span class="ver-pill" data-ver>v1.0.0</span>
       </a>
       <nav aria-label="Navigation principale">
         <a href="#fonctionnalites" class="hide-sm">Fonctionnalités</a>
+        <a href="tutos/index.html" class="nav-accent">Tutoriels</a>
         <a href="#methode" class="hide-sm">Méthode</a>
         <a href="#details" class="hide-sm">Détails</a>
         <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener">Releases</a>
@@ -507,22 +602,28 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Application Windows • Path of Exile 2</div>
+          <div class="eyebrow">Application Windows • Path of Exile 2 • v1.0.0</div>
           <h1>Estime tes loots en jeu, sans quitter ta map.</h1>
           <p class="hero-copy">
-            Copie un objet dans PoE 2 avec <span class="kbd">Ctrl+C</span> : Price Lens compare les annonces actives du Trade officiel, écarte les offres appâts et affiche une fourchette de prix avec un score de confiance.
+            Copie un objet dans PoE 2 avec <span class="kbd">Ctrl+C</span> : Price Lens compare jusqu’à 30 annonces actives du Trade officiel, écarte les offres appâts, alerte sur les Waystones dangereuses avec des sons style PoE et regroupe tous tes outils de farm dans 4 univers clairs.
           </p>
           <div class="hero-actions">
             <a class="btn-primary" data-dl="win" href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest">Télécharger pour Windows (.zip)</a>
-            <a class="link-secondary" data-notes href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest" target="_blank" rel="noopener">Notes de version</a>
+            <a class="link-secondary" href="tutos/index.html">Guides &amp; Tutoriels →</a>
+            <a class="link-secondary" data-notes href="https://github.com/ndabene/poe2-price-overlay-releases/releases/latest" target="_blank" rel="noopener">Notes v1.0.0</a>
           </div>
-          <div class="hero-meta" data-meta>v0.6.4 • Windows x64 • Portable (sans installation) • MAJ en 1 clic</div>
+          <div class="hero-meta" data-meta>v1.0.0 • Windows x64 • Portable (sans installation) • MAJ en 1 clic</div>
         </div>
 
         <div class="hud-stack" aria-label="Aperçu du bandeau en jeu">
+          <div class="danger-bar">
+            <span class="cfg">⛔ MAP DANGER</span>
+            <span class="res">-% Rés. max • Gong Vaal (PoE)</span>
+          </div>
+
           <div class="hud-card">
             <div class="hud-head">
-              <span class="tag">PRICE LENS</span>
+              <span class="tag">PRICE LENS • v1.0.0</span>
               <span>+1P / 1S LIBRE</span>
             </div>
             <div class="hud-body">
@@ -543,7 +644,7 @@
             </div>
             <div class="hud-foot">
               <span class="ok">Confiance 78/100</span>
-              <span class="muted">9 vendeurs identifiés</span>
+              <span class="muted">11 vendeurs uniques (×1)</span>
             </div>
           </div>
 
@@ -557,112 +658,217 @@
 
     <section class="section" id="fonctionnalites">
       <div class="section-head">
-        <h2>Fonctionnalités</h2>
-        <span class="section-kicker">5 modules intégrés</span>
+        <h2>Fonctionnalités v1.0.0</h2>
+        <span class="section-kicker">6 pôles intégrés • 4 univers</span>
       </div>
 
       <div class="tablist" role="tablist" aria-label="Modules de l’application">
         <button class="tab-btn" role="tab" aria-selected="true" aria-controls="pane-est" id="tab-est" data-tab="est">Estimation</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-hud" id="tab-hud" data-tab="hud">Ghost HUD</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-craft" id="tab-craft" data-tab="craft">Craft / Sim</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-reg" id="tab-reg" data-tab="reg">Regex coffre</button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-eco" id="tab-eco" data-tab="eco">Économie</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-map" id="tab-map" data-tab="map">Map Check</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-reg" id="tab-reg" data-tab="reg">Regex &amp; Sekhemas</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-eco" id="tab-eco" data-tab="eco">Économie &amp; Farm</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-tools" id="tab-tools" data-tab="tools">Communauté &amp; Outils</button>
       </div>
 
       <div class="pane active" role="tabpanel" id="pane-est" aria-labelledby="tab-est">
         <div>
-          <h3>Fourchette réelle et anti-appâts</h3>
-          <p>Chaque recherche ne retient qu’une offre par vendeur, écarte les prix hors norme et convertit automatiquement les devises selon les taux en cours de la ligue.</p>
+          <h3>Pricing robuste &amp; anti-price-fix avancé</h3>
+          <p>Fetch adaptatif multi-lots (jusqu’à 30 annonces pour 0 POST extra), 12 devises Greater/Perfect, détection des devises marginales suspectes et contrôle total des filtres Trade2 depuis la barre d’outils.</p>
           <ul class="clean-list">
-            <li>Score de confiance distinct du potentiel de vente</li>
-            <li>Projection Brut → Fini (Qualité 20 % et runes) à la demande</li>
-            <li>Filtre Masquer sous homogène (devises majeures et mineures)</li>
+            <li>Menu <code>⚙ Trade</code> : regroupement <code>collapse</code>, âge max, statut &amp; devise</li>
+            <li>Bascules 1-clic : <code>Base ↔ Catégorie</code>, <code>Base nue</code>, <code>Sans runes</code></li>
+            <li>Seuils <code>Min</code> perso, filtre <code>Préfixe/Suffixe libre</code> &amp; tooltips complets</li>
+            <li>Normalisation Q20 / eDPS, détection <code>Mirrored</code> / <code>Sanctified</code> &amp; <code>Brut → Fini</code></li>
           </ul>
+          <a class="tuto-inline-link" href="tutos/estimation-prix.html">Lire le tuto Estimation →</a>
         </div>
         <div class="panel">
-          <div class="panel-top"><strong>Estimation • Trade2</strong><span>Conquerors</span></div>
+          <div class="panel-top"><strong>Estimation • Trade2</strong><span>3 buckets rate-limit</span></div>
           <div class="prow"><span>Fourchette filtrée</span><span class="val-ok">1,4 – 2,2 div</span></div>
           <div class="prow"><span>Prix recommandé</span><span class="val-gold">1,8 div (≈ 42 chaos)</span></div>
-          <div class="prow"><span>Offres appâts ignorées</span><span class="val-muted">2 annonces à 5 ex</span></div>
-          <div class="prow"><span>Vendeurs indépendants</span><span class="val-cyan">9 comptes actifs</span></div>
-          <div class="prow"><span>Seuil 3 chaos</span><span class="val-muted">Objets inférieurs masqués</span></div>
+          <div class="prow"><span>Offres appâts / marginales</span><span class="val-danger">2 écartées</span></div>
+          <div class="prow"><span>Vendeurs uniques (collapse)</span><span class="val-cyan">11 comptes (×1)</span></div>
+          <div class="prow"><span>Fetch adaptatif</span><span class="val-ok">27 annonces • 2 POST max</span></div>
         </div>
       </div>
 
       <div class="pane" role="tabpanel" id="pane-hud" aria-labelledby="tab-hud">
         <div>
-          <h3>Un bandeau discret près du curseur</h3>
-          <p>Conçu pour ne jamais voler le focus ni bloquer tes clics en map. Il apparaît brièvement au moment du <span class="kbd">Ctrl+C</span> puis s’efface dès que la souris bouge.</p>
+          <h3>Un bandeau discret avec alerte Map Danger</h3>
+          <p>Conçu pour ne jamais voler le focus ni bloquer tes clics en map. Il affiche paliers T1/T2, filtrage live, annonces scrollables et hisse un <strong>bandeau rouge en haut</strong> dès qu’une Waystone dangereuse est copiée.</p>
           <ul class="clean-list">
-            <li>Fenêtre click-through native Windows</li>
-            <li>Jauge de vente, prix pondéré et équivalent en devises</li>
-            <li>Activation/désactivation directe dans la barre du haut</li>
+            <li>Overlay interactif sans vol de focus (maintien au survol &amp; croix ✕)</li>
+            <li>Bandeau <code>⛔ MAP DANGER</code> instantané avant la barre supérieure</li>
+            <li>Filtrage des affixes T1/T2 synchronisé avec l’onglet Estimation</li>
+            <li>Compactage automatique sous le seuil <code>Masquer sous</code></li>
           </ul>
+          <a class="tuto-inline-link" href="tutos/ghost-hud.html">Lire le tuto Ghost HUD →</a>
         </div>
         <div class="panel">
-          <div class="panel-top"><strong>Ghost HUD</strong><span>Click-through</span></div>
-          <div class="prow"><span>Affichage</span><span class="val-ok">12 s ou déplacement curseur</span></div>
+          <div class="panel-top"><strong>Ghost HUD</strong><span>Interactif • sans focus</span></div>
+          <div class="prow"><span>Alerte Waystone</span><span class="val-danger">Bandeau haut + son PoE</span></div>
           <div class="prow"><span>Focus clavier / souris</span><span class="val-ok">Jamais intercepté</span></div>
-          <div class="prow"><span>Ticker marché</span><span class="val-cyan">Taux div / chaos / ex</span></div>
+          <div class="prow"><span>Paliers T1/T2</span><span class="val-gold">Activables en direct</span></div>
           <div class="prow"><span>Mode compact seuil</span><span class="val-muted">Masque les offres faibles</span></div>
         </div>
       </div>
 
-      <div class="pane" role="tabpanel" id="pane-craft" aria-labelledby="tab-craft">
+      <div class="pane" role="tabpanel" id="pane-map" aria-labelledby="tab-map">
         <div>
-          <h3>Atelier de simulation et probabilités locales</h3>
-          <p>Visualise tes 3 préfixes et 3 suffixes, teste des affixes issus des mécaniques du jeu et consulte un guide étape par étape avec suivi <span class="kbd">Ctrl+C</span>.</p>
+          <h3>Map Check dédié &amp; sons style PoE / Loot Filter</h3>
+          <p>Repère instantanément les mods mortels sur tes Waystones avec 15 règles personnalisables, 4 profils rapides par build et <strong>3 sons originaux inspirés de PoE</strong> (plus l’import de tes propres fichiers <code>.wav</code> FilterBlade).</p>
           <ul class="clean-list">
-            <li>50 tables de poids PoE2DB embarquées hors ligne</li>
-            <li>Mods explicites, Abysses, Fracturés, Runes et Essences</li>
-            <li>Coût moyen estimé sur les prix live OnlyFarm.ing</li>
+            <li>Sons intégrés : <strong>Gong Vaal (PoE)</strong>, <strong>Carillon Loot Filter</strong>, <strong>Cor Abyssal</strong></li>
+            <li>Compatible avec tes fichiers <code>.wav</code> personnalisés hors ligne</li>
+            <li>4 profils rapides + bouton <code>Tester dans le Ghost HUD</code></li>
+            <li>0 quota GGG • règles et son sauvegardés automatiquement</li>
           </ul>
+          <a class="tuto-inline-link" href="tutos/map-check.html">Lire le tuto Map Check →</a>
         </div>
         <div class="panel">
-          <div class="panel-top"><strong>Craft / Sim</strong><span>Hors ligne + live</span></div>
-          <div class="prow"><span>Préfixe (1/3)</span><span class="val-gold">T1 +Niveau aptitudes</span></div>
-          <div class="prow"><span>Probabilité locale</span><span class="val-cyan">Tables PoE2DB intégrées</span></div>
-          <div class="prow"><span>Suivi en jeu</span><span class="val-ok">Automatique au Ctrl+C</span></div>
-          <div class="prow"><span>Budget matériaux</span><span class="val-muted">Calculé sans quota GGG</span></div>
+          <div class="panel-top"><strong>Map Check • 0 quota GGG</strong><span>15 règles</span></div>
+          <div class="prow"><span>-% Résistances max.</span><span class="val-danger">● Danger</span></div>
+          <div class="prow"><span>Projectiles supplémentaires</span><span class="val-gold">● Attention</span></div>
+          <div class="prow"><span>Rareté / Quantité des objets</span><span class="val-ok">● Bonus</span></div>
+          <div class="prow"><span>Son d’alerte actif</span><span class="val-cyan">Gong Vaal (PoE) ▶</span></div>
+          <div class="prow"><span>Persistance réglages</span><span class="val-ok">.poe2_settings.json</span></div>
         </div>
       </div>
 
       <div class="pane" role="tabpanel" id="pane-reg" aria-labelledby="tab-reg">
         <div>
-          <h3>Filtres Regex prêts à coller dans le coffre</h3>
-          <p>Compose rapidement des recherches pour trier tes Waystones et Tablettes en français, en anglais ou en mode bilingue, sans jamais dépasser la limite de 250 caractères.</p>
+          <h3>Regex coffre, raccourcis perso &amp; Reliques Sekhemas</h3>
+          <p>Compose tes regex Waystones/Tablettes sous la limite des 250 caractères, sauvegarde tes requêtes favorites et génère des liens Trade2 pré-filtrés pour équiper ton Trial of the Sekhemas en un clic.</p>
           <ul class="clean-list">
-            <li>Filtre de rareté ciblant uniquement les affixes (pas l’en-tête)</li>
-            <li>Sélecteur Corrompu / Non corrompu / Tous</li>
-            <li>Prise en charge des 8 types officiels de Tablettes</li>
+            <li>Regex FR / EN / FR+EN avec filtre Corrompu &amp; 8 types de Tablettes</li>
+            <li>Bibliothèque de <strong>raccourcis Regex perso</strong> sauvegardés</li>
+            <li>Onglet <strong>Sekhemas</strong> : Tapestry / Amphora, Marchand / Boss &amp; Seal / Urn</li>
+            <li>Valeurs <code>Min</code> personnalisables et liens directs Trade2 EN/FR</li>
           </ul>
+          <a class="tuto-inline-link" href="tutos/regex-coffre.html">Tuto Regex →</a>
+          &nbsp;&nbsp;
+          <a class="tuto-inline-link" href="tutos/sekhemas.html">Tuto Sekhemas →</a>
         </div>
         <div class="panel">
-          <div class="panel-top"><strong>Regex coffre • FR+EN</strong><span>64 / 250 car.</span></div>
-          <div class="prow"><span>Type</span><span class="val-gold">Tablette de Brèche</span></div>
-          <div class="prow"><span>État</span><span class="val-ok">Non corrompu</span></div>
-          <div class="prow"><span>Seuil rareté</span><span class="val-cyan">≥ 60 %</span></div>
+          <div class="panel-top"><strong>Cartographie • Regex &amp; Sekhemas</strong><span>FR+EN</span></div>
+          <div class="prow"><span>Tablette de Brèche</span><span class="val-ok">64 / 250 car.</span></div>
           <div class="regex-box">"brèche|breach" !corrompu !corrupted "rareté|[6-9]\d%"</div>
+          <div class="prow" style="margin-top:8px;"><span>Tapestry / Amphora</span><span class="val-gold">Rés. ≥30 • Honneur ≥25</span></div>
+          <div class="prow"><span>Seal / Urn</span><span class="val-cyan">Vitesse ≥7 • Rés. ≥15</span></div>
         </div>
       </div>
 
       <div class="pane" role="tabpanel" id="pane-eco" aria-labelledby="tab-eco">
         <div>
-          <h3>Cours Alva en direct et builds communauté</h3>
-          <p>Consulte les taux réellement échangés sur les 14 catégories du marché d’échange en jeu via OnlyFarm.ing, ainsi que la liste des builds PoE 2 de la communauté.</p>
+          <h3>Économie Alva, Sparklines 7j, Watchlist &amp; Insights</h3>
+          <p>Suis les cours réels des 14 catégories Alva via <code>poe2scout</code> et OnlyFarm.ing (0 quota GGG), visualise les tendances 7 jours, épingle tes objets suivis et mesure ton rendement horaire <code>div/h</code>.</p>
           <ul class="clean-list">
-            <li>Monnaies, fragments, runes, essences, présages, catalyseurs</li>
-            <li>Variations sur 7 jours et volume horaire</li>
-            <li>Affichage adaptatif Divine / Chaos / Exalted</li>
+            <li><strong>Sparklines 7 jours</strong>, recherche rapide unifiée &amp; Watchlist épinglée</li>
+            <li>Chrono de session farm : runs, loot et rythme <code>div/h</code></li>
+            <li><strong>0-Quota Insights</strong> : extraction Runes/Noyaux, coût d’onction, drops de boss</li>
+            <li>Liens directs PoE2DB, PoE2 Wiki, Craft of Exile &amp; FilterBlade</li>
           </ul>
+          <a class="tuto-inline-link" href="tutos/economie-alva.html">Tuto Économie →</a>
+          &nbsp;&nbsp;
+          <a class="tuto-inline-link" href="tutos/analyses-zero-quota.html">Tuto 0-Quota →</a>
         </div>
         <div class="panel">
-          <div class="panel-top"><strong>OnlyFarm • Économie</strong><span>14 catégories</span></div>
-          <div class="prow"><span>Orbe divin</span><span class="val-gold">1 div</span></div>
-          <div class="prow"><span>Orbe du chaos</span><span class="val-cyan">23 / div</span></div>
-          <div class="prow"><span>Orbe exalté</span><span class="val-muted">358 / div</span></div>
-          <div class="prow"><span>Coût en quota GGG</span><span class="val-ok">0 requête</span></div>
+          <div class="panel-top"><strong>OnlyFarm • Économie &amp; Insights</strong><span>0 quota GGG</span></div>
+          <div class="prow">
+            <span>Orbe du chaos (7j)</span>
+            <span>
+              <svg class="spark" viewBox="0 0 68 18" aria-hidden="true">
+                <polyline fill="none" stroke="#34D399" stroke-width="1.8" points="2,14 14,12 26,13 38,9 50,7 66,4" />
+              </svg>
+              <span class="val-ok" style="margin-left:8px;">+6,4 %</span>
+            </span>
+          </div>
+          <div class="prow"><span>Onction détectée</span><span class="val-gold">≈ 14,2 ex</span></div>
+          <div class="prow"><span>Extraction rune enchâssée</span><span class="val-cyan">Rentable (+0,4 div)</span></div>
+          <div class="prow"><span>Session farm active</span><span class="val-ok">6 runs • 11,8 div/h</span></div>
         </div>
+      </div>
+
+      <div class="pane" role="tabpanel" id="pane-tools" aria-labelledby="tab-tools">
+        <div>
+          <h3>Navigation par Univers, Notes &amp; Calculateur XP</h3>
+          <p>La barre horizontale regroupe toute l’app en 4 piliers clairs dépliables au survol : <strong>Estimation</strong>, <strong>Cartographie ▾</strong>, <strong>Marché ▾</strong> et <strong>Communauté ▾</strong>.</p>
+          <ul class="clean-list">
+            <li>Onglet <strong>Notes &amp; XP</strong> : pénalité XP PoE 2 selon ton niveau &amp; bloc-notes auto-sauvegardé</li>
+            <li><strong>Builds OnlyFarm</strong> filtrables &amp; galerie vidéo <strong>@Taliontv</strong> intégrée</li>
+            <li>Persistance complète de toutes tes options (y compris à la fermeture)</li>
+            <li>Jauge de quota GGG en temps réel dans la barre d’outils</li>
+          </ul>
+          <a class="tuto-inline-link" href="tutos/notes-xp.html">Lire le tuto Notes &amp; XP →</a>
+        </div>
+        <div class="panel">
+          <div class="panel-top"><strong>Communauté • Outils</strong><span>4 univers</span></div>
+          <div class="prow"><span>Cartographie ▾</span><span class="val-cyan">Map Check • Regex • Sekhemas</span></div>
+          <div class="prow"><span>Marché ▾</span><span class="val-gold">Économie • Services • Craft</span></div>
+          <div class="prow"><span>Communauté ▾</span><span class="val-ok">Builds • Vidéos • Notes &amp; XP</span></div>
+          <div class="prow"><span>XP Lvl 80 en zone 79</span><span class="val-ok">98,5 % XP</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tutoriels">
+      <div class="section-head">
+        <div>
+          <h2>Guides &amp; Tutoriels pas à pas</h2>
+        </div>
+        <a class="link-secondary" href="tutos/index.html">Voir tout le hub tutoriels →</a>
+      </div>
+
+      <div class="tuto-grid">
+        <a class="tuto-card" href="tutos/estimation-prix.html">
+          <span class="tuto-tag">Tuto 01 • Core</span>
+          <h3>Estimation &amp; Anti-Price-Fix</h3>
+          <p><code>Ctrl+C</code> vs <code>Ctrl+Alt+C</code>, <code>⚙ Trade</code>, bascules 1-clic, seuils Min et Brut → Fini.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/ghost-hud.html">
+          <span class="tuto-tag">Tuto 02 • Overlay</span>
+          <h3>Maîtriser le Ghost HUD</h3>
+          <p>Overlay sans focus, paliers T1/T2 live, annonces scrollables et bandeau rouge Map Danger.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/map-check.html">
+          <span class="tuto-tag">Tuto 03 • Audio PoE</span>
+          <h3>Map Check &amp; Sons Danger</h3>
+          <p>15 règles Waystones, 4 profils rapides, Gong Vaal / Carillon Loot Filter / <code>.wav</code> perso.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/regex-coffre.html">
+          <span class="tuto-tag">Tuto 04 • Stash</span>
+          <h3>Regex Coffre &amp; Raccourcis</h3>
+          <p>Filtrer Waystones et Tablettes FR/EN (250 car.) et sauvegarder tes regex favorites.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/sekhemas.html">
+          <span class="tuto-tag">Tuto 05 • Reliques</span>
+          <h3>Reliques Sekhemas</h3>
+          <p>Générer instantanément les liens Trade2 pré-filtrés pour les 3 emplacements de reliques.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/economie-alva.html">
+          <span class="tuto-tag">Tuto 06 • Marché</span>
+          <h3>Économie, Watchlist &amp; Farm</h3>
+          <p>14 catégories Alva, sparklines 7j, recherche rapide et chrono de rendement <code>div/h</code>.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/analyses-zero-quota.html">
+          <span class="tuto-tag">Tuto 07 • 0 Quota</span>
+          <h3>Runes, Onctions &amp; Boss</h3>
+          <p>Rentabilité d’extraction, coût d’onction, drops de boss et liens PoE2DB / Wiki / CoE.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
+        <a class="tuto-card" href="tutos/notes-xp.html">
+          <span class="tuto-tag">Tuto 08 • Outils</span>
+          <h3>Notes, XP &amp; Univers Nav</h3>
+          <p>Navigation par 4 univers au survol, pénalité XP PoE 2 et sauvegarde complète locale.</p>
+          <span class="go">Ouvrir le guide →</span>
+        </a>
       </div>
     </section>
 
@@ -675,10 +881,10 @@
           <div class="section-kicker" style="margin-bottom:8px;">Transparence</div>
           <h2>Comment les prix sont estimés (et leurs limites)</h2>
           <p>
-            Les devises et objets d’Alva reposent sur les échanges réels du marché en jeu. Pour les équipements (rares et uniques), Path of Exile 2 ne fournit pas d’historique des ventes conclues : le prix est calculé à partir des annonces en ligne les plus proches, après filtrage des faux prix.
+            Les devises et objets d’Alva reposent sur les échanges réels du marché en jeu via <strong>poe2scout</strong> et <strong>OnlyFarm.ing</strong>. Pour les équipements (rares et uniques), Path of Exile 2 ne fournit pas d’historique des ventes conclues : le prix est calculé à partir des annonces en ligne les plus proches, après filtrage des faux prix et devises marginales.
           </p>
           <p>
-            Aucun outil ne peut donc garantir un prix juste à 100 % sur les équipements — surtout sur les rares complexes ou peu fréquents. Utilise l’estimation comme un <strong>repère rapide</strong> et fie-toi au <strong>score de confiance</strong> : sous <strong>50/100 (Indicatif)</strong>, vérifie toujours quelques annonces similaires avant de vendre.
+            Aucun outil ne peut garantir un prix juste à 100 % sur les rares très spécifiques. Utilise l’estimation comme un <strong>repère rapide</strong> et fie-toi au <strong>score de confiance</strong> : sous <strong>50/100 (Indicatif)</strong>, vérifie quelques annonces similaires avant de vendre.
           </p>
         </div>
       </div>
@@ -699,11 +905,15 @@
         </div>
         <div class="ledger-row">
           <div class="ledger-key">Sources de données</div>
-          <div class="ledger-val">API officielle Trade2 GGG (EN/FR), OnlyFarm.ing (économie Alva et builds) et Poe2Scout (volumes et uniques courants).</div>
+          <div class="ledger-val">API officielle Trade2 GGG (EN/FR), Poe2Scout (taux, volumes &amp; uniques) et OnlyFarm.ing (économie Alva et builds).</div>
         </div>
         <div class="ledger-row">
           <div class="ledger-key">Quota API GGG</div>
-          <div class="ledger-val">Maximum 2 requêtes de recherche par objet, cache local de 5 min et respect dynamique des en-têtes de rate-limit.</div>
+          <div class="ledger-val">Maximum 2 POST par objet, fetch adaptatif multi-lots (≤30 annonces), 3 buckets rate-limit indépendants (search / exchange / fetch) et cache local 5 min.</div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-key">Audio &amp; Persistance</div>
+          <div class="ledger-val">3 sons WAV originaux style PoE embarqués (100 % hors ligne) + import de vos fichiers <code>.wav</code>. Tous les réglages sont sauvegardés dans <code>.poe2_settings.json</code>.</div>
         </div>
         <div class="ledger-row">
           <div class="ledger-key">Mises à jour</div>
@@ -716,6 +926,7 @@
   <footer class="container">
     <span>OnlyFarm × PoE 2 Price Lens — projet communautaire indépendant de Grinding Gear Games.</span>
     <div class="footer-links">
+      <a href="tutos/index.html">Tutoriels</a>
       <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
       <a href="https://onlyfarm.ing" target="_blank" rel="noopener">onlyfarm.ing</a>
     </div>

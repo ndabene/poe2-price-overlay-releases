@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto Notes, XP &amp; Navigation Univers — PoE 2 Price Lens</title>
+  <meta name="description" content="Découvrir la navigation par 4 univers au survol, le calculateur de pénalité XP PoE 2, le bloc-notes auto-sauvegardé et la persistance complète de Price Lens v1.0.0." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span class="sep">/</span>
+      <a href="index.html">Tutoriels</a><span class="sep">/</span>
+      <span>Notes, XP &amp; Navigation Univers</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Tuto 08 • Organisation &amp; Outils</div>
+      <h1>Notes, Calculateur XP &amp; Navigation par Univers.</h1>
+      <p class="tuto-lead">
+        Avec la <strong>v1.0.0</strong>, l’interface a été réorganisée autour de 4 univers clairs dépliables au survol et intègre un onglet <strong>Notes &amp; XP</strong> persistant pour préparer tes sessions de leveling et de farm.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-pink">4 univers au survol</span>
+        <span class="badge badge-cyan">Calculateur XP PoE 2</span>
+        <span class="badge badge-ok">Persistance totale</span>
+      </div>
+    </section>
+
+    <div class="tuto-layout">
+      <div class="tuto-content">
+        <section id="univers">
+          <h2>1. La nouvelle barre de navigation par 4 univers</h2>
+          <p>Au lieu d’une longue liste d’onglets serrés, passe simplement la souris sur un univers pour déplier ses modules :</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Univers</th>
+                <th>Contenu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Estimation</strong></td>
+                <td>Accès direct au pricing, annonces, Watchlist, chrono farm et Insights 0-quota</td>
+              </tr>
+              <tr>
+                <td><strong>Cartographie ▾</strong></td>
+                <td><strong>Map Check</strong>, <strong>Regex Coffre</strong> et <strong>Sekhemas</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Marché ▾</strong></td>
+                <td><strong>Économie Alva</strong>, liens directs <strong>Services ↗</strong> &amp; <strong>Craft ↗</strong> (OnlyFarm.ing)</td>
+              </tr>
+              <tr>
+                <td><strong>Communauté ▾</strong></td>
+                <td><strong>Builds PoE 2</strong>, <strong>Vidéos &amp; Guides (@Taliontv)</strong> et <strong>Notes &amp; XP</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="xp">
+          <h2>2. Calculateur de pénalité XP PoE 2</h2>
+          <p>Ouvre <strong>Communauté ▾ → Notes &amp; XP</strong>. Saisis ton <strong>niveau de personnage</strong> et le <strong>niveau de la zone</strong> (ou palier Waystone) pour connaître immédiatement ton rendement d’expérience réel :</p>
+          <div class="panel">
+            <div class="panel-top"><strong>Exemples rapides</strong><span>Niveau personnage 80</span></div>
+            <div class="prow"><span>Zone niveau 79 (écart -1)</span><span class="val-ok">98,5 % XP</span></div>
+            <div class="prow"><span>Zone niveau 82 (écart +2)</span><span class="val-ok">100,0 % XP</span></div>
+            <div class="prow"><span>Zone très inférieure</span><span class="val-warn">Pénalité progressive affichée</span></div>
+          </div>
+        </section>
+
+        <section id="notes">
+          <h2>3. Bloc-notes persistant &amp; sauvegarde complète</h2>
+          <p>Note tes objectifs de craft, prix cibles, achats prévus ou combinaisons de tablettes directement dans la zone <strong>Notes</strong> : le texte est automatiquement sauvegardé en local sans aucun bouton à cliquer.</p>
+          <div class="callout ok">
+            <div class="callout-title">Tout est conservé entre deux sessions</div>
+            <p>À chaque modification et à la fermeture de la fenêtre, Price Lens enregistre dans <code>.poe2_settings.json</code> : tes règles et sons <strong>Map Check</strong>, tes options <code>⚙ Trade</code>, tes réglages <strong>Regex</strong> et raccourcis perso, tes minimums <strong>Sekhemas</strong>, tes préférences <strong>Économie</strong>, ta <strong>Watchlist</strong>, tes <strong>Notes</strong> et ton <strong>Calculateur XP</strong>.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="toc" aria-label="Sommaire du tutoriel">
+        <div class="toc-title">Sur cette page</div>
+        <ul>
+          <li><a href="#univers">1. Barre 4 univers</a></li>
+          <li><a href="#xp">2. Calculateur XP</a></li>
+          <li><a href="#notes">3. Notes &amp; persistance</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="tuto-pager">
+      <a class="pager-link" href="analyses-zero-quota.html">
+        <span class="pager-dir">← Précédent</span>
+        <span class="pager-label">Tuto 07 • Analyses 0-Quota</span>
+      </a>
+      <a class="pager-link next" href="index.html">
+        <span class="pager-dir">Retour →</span>
+        <span class="pager-label">Hub des tutoriels</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </footer>
+</body>
+</html>

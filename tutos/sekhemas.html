@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto Reliques Sekhemas — PoE 2 Price Lens</title>
+  <meta name="description" content="Générer des recherches Trade2 pré-filtrées pour acheter les meilleures reliques du Trial of the Sekhemas dans Path of Exile 2." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span class="sep">/</span>
+      <a href="index.html">Tutoriels</a><span class="sep">/</span>
+      <span>Reliques Sekhemas</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Tuto 05 • Trial of the Sekhemas</div>
+      <h1>Acheter ses reliques Sekhemas en 1 clic.</h1>
+      <p class="tuto-lead">
+        Le site Trade2 ne propose pas d’URL directe pré-filtrée en clair : l’onglet <strong>Sekhemas</strong> construit automatiquement les requêtes JSON officielles avec les bons <code>stat_id</code>, valeurs minimales personnalisables et liens cliquables prêts à ouvrir.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-gold">3 profils pré-configurés</span>
+        <span class="badge badge-cyan">Trade2 FR &amp; EN</span>
+        <span class="badge badge-ok">Min persistants</span>
+      </div>
+    </section>
+
+    <div class="tuto-layout">
+      <div class="tuto-content">
+        <section id="profils">
+          <h2>1. Les 3 profils de reliques intégrés</h2>
+          <p>Ouvre <strong>Cartographie ▾ → Sekhemas</strong>. Chaque carte correspond à un emplacement clé de ton autel :</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Emplacement / Base</th>
+                <th>Stat Filters pré-remplis</th>
+                <th>Valeurs Min par défaut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Moyennes (Tapestry / Amphora)</strong></td>
+                <td><code>#% to Honour Resistance</code> + <code>#% increased maximum Honour</code></td>
+                <td><span class="val-gold">Rés. ≥ 30 %</span> &amp; <span class="val-gold">Honneur ≥ 25 %</span></td>
+              </tr>
+              <tr>
+                <td><strong>3e moyenne (Marchand / Boss)</strong></td>
+                <td><code>The Merchant has # additional Choices</code> + Bosses deal reduced Damage <em>ou</em> take increased Damage</td>
+                <td><span class="val-cyan">Choix ≥ 1</span> + mode Boss au choix</td>
+              </tr>
+              <tr>
+                <td><strong>Petites (Seal / Urn)</strong></td>
+                <td><code>#% increased Movement Speed</code> + <code>#% to Honour Resistance</code></td>
+                <td><span class="val-ok">Vitesse ≥ 7 %</span> &amp; <span class="val-ok">Rés. ≥ 15 %</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="utiliser">
+          <h2>2. Ouvrir le lien Trade2 pré-filtré</h2>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Ajuste tes seuils <code>Min</code> et options globales</h3>
+                <p>Choisis la langue Trade2 (<code>EN</code> / <code>FR</code>), le statut (<code>available</code>, <code>securable</code>…), le mode Boss (<code>Dégâts réduits</code> ou <code>Dégâts subis augmentés</code>) et tes valeurs minimales. Tout est sauvegardé automatiquement.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Génère et ouvre la recherche officielle</h3>
+                <p>Clique sur le bouton Trade2 de la carte souhaitée. Price Lens envoie une requête propre pour ta ligue active et ouvre directement la page de résultats filtrée dans ton navigateur.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Copie manuelle des lignes si besoin</h3>
+                <p>Chaque carte affiche aussi les libellés exacts des filtres si tu préfères les coller manuellement dans <em>Stat Filters</em> (catégorie <code>Relic</code>).</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout warn">
+            <div class="callout-title">Astuce budget</div>
+            <p>Si aucune relique ne sort en début de ligue, baisse temporairement la valeur <code>Min</code> d’Honneur ou de Vitesse de 2–3 points pour débloquer des offres beaucoup moins chères.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="toc" aria-label="Sommaire du tutoriel">
+        <div class="toc-title">Sur cette page</div>
+        <ul>
+          <li><a href="#profils">1. Les 3 profils de reliques</a></li>
+          <li><a href="#utiliser">2. Ouvrir le lien Trade2</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="tuto-pager">
+      <a class="pager-link" href="regex-coffre.html">
+        <span class="pager-dir">← Précédent</span>
+        <span class="pager-label">Tuto 04 • Regex Coffre</span>
+      </a>
+      <a class="pager-link next" href="economie-alva.html">
+        <span class="pager-dir">Suivant →</span>
+        <span class="pager-label">Tuto 06 • Économie &amp; Farm</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto Économie Alva, Watchlist &amp; Farm — PoE 2 Price Lens</title>
+  <meta name="description" content="Suivre les 14 catégories du marché Alva, les sparklines 7 jours, la recherche rapide, la Watchlist et le chrono de rendement div/h dans Price Lens v1.0.0." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span class="sep">/</span>
+      <a href="index.html">Tutoriels</a><span class="sep">/</span>
+      <span>Économie Alva, Watchlist &amp; Farm</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Tuto 06 • Marché &amp; Rendement</div>
+      <h1>Économie Alva, Sparklines &amp; Chrono Farm.</h1>
+      <p class="tuto-lead">
+        Suis les prix réels échangés en jeu sur les 14 catégories du marché d’Alva sans consommer une seule requête GGG. Visualise les tendances 7 jours, épingle tes objets clés dans la Watchlist et mesure ton rythme en <code>div/h</code>.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-ok">0 quota GGG</span>
+        <span class="badge badge-cyan">Sparklines 7 jours</span>
+        <span class="badge badge-gold">poe2scout + OnlyFarm</span>
+      </div>
+    </section>
+
+    <div class="tuto-layout">
+      <div class="tuto-content">
+        <section id="categories">
+          <h2>1. Explorer les 14 catégories Alva &amp; Sparklines 7j</h2>
+          <p>Ouvre <strong>Marché ▾ → Économie Alva</strong>. Les cours sont rafraîchis automatiquement toutes les 2 minutes (TTL court) avec <code>poe2scout</code> en source prioritaire pour les taux majeurs (<code>divine</code> / <code>chaos</code> / <code>exalted</code>) et OnlyFarm.ing en complément.</p>
+          <ul class="clean-list">
+            <li>Monnaies, Fragments, Ossements abyssaux, Gemmes brutes, Gemmes de lignage, Essences, Noyaux d’âme, Idoles, Runes, Présages, Expédition, Émotions liquides, Catalyseurs et Verisium.</li>
+            <li><strong>Sparklines 7 jours :</strong> chaque ligne affiche une mini-courbe d’évolution visuelle (verte en hausse, rouge en baisse) issue des données OnlyFarm / <code>poe2scout</code>.</li>
+            <li><strong>Mode d’affichage :</strong> bascule entre <code>Adaptatif</code>, <code>Divine Orb</code>, <code>Chaos Orb</code> ou <code>Exalted Orb</code>.</li>
+          </ul>
+        </section>
+
+        <section id="watchlist">
+          <h2>2. Recherche rapide &amp; Watchlist épinglée</h2>
+          <p>Directement depuis l’onglet <strong>Estimation</strong> (ou la barre de recherche rapide), tape le nom partiel d’une devise, rune, essence ou unique (FR ou EN) pour voir instantanément son prix sans rien copier en jeu.</p>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Recherche un objet en tapant 2–3 lettres</h3>
+                <p>Ex. <code>divin</code> ou <code>ingen</code> : les correspondances OnlyFarm et uniques <code>poe2scout</code> apparaissent instantanément.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Épingle-le dans ta Watchlist</h3>
+                <p>Garde tes 6 objets favoris sous les yeux (persistance automatique dans <code>.poe2_settings.json</code>) pour repérer le bon moment de vendre.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="chrono">
+          <h2>3. Suivre ton rendement avec le Chrono de session farm</h2>
+          <p>Le mini-chrono intégré suit ta session en direct sans quitter l’app :</p>
+          <div class="panel">
+            <div class="panel-top"><strong>Session Farm • Exemple</strong><span>En cours</span></div>
+            <div class="prow"><span>Durée active</span><span class="val-cyan">30:00</span></div>
+            <div class="prow"><span>Runs comptabilisés</span><span class="val-gold">6 maps (5:00 / run)</span></div>
+            <div class="prow"><span>Loot cumulé</span><span class="val-ok">6,0 div</span></div>
+            <div class="prow"><span>Rendement estimé</span><span class="val-ok">12,0 div/h</span></div>
+          </div>
+          <p>Utilise les contrôles <strong>Démarrer / Pause / +1 Run / Reset</strong> pour comparer la rentabilité de deux stratégies de farm (Brèche vs Délire vs Sekhemas).</p>
+        </section>
+      </div>
+
+      <aside class="toc" aria-label="Sommaire du tutoriel">
+        <div class="toc-title">Sur cette page</div>
+        <ul>
+          <li><a href="#categories">1. 14 catégories &amp; Sparklines</a></li>
+          <li><a href="#watchlist">2. Recherche &amp; Watchlist</a></li>
+          <li><a href="#chrono">3. Chrono de session farm</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="tuto-pager">
+      <a class="pager-link" href="sekhemas.html">
+        <span class="pager-dir">← Précédent</span>
+        <span class="pager-label">Tuto 05 • Sekhemas</span>
+      </a>
+      <a class="pager-link next" href="analyses-zero-quota.html">
+        <span class="pager-dir">Suivant →</span>
+        <span class="pager-label">Tuto 07 • Analyses 0-Quota</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </footer>
+</body>
+</html>

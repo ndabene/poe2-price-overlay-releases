@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto Ghost HUD — PoE 2 Price Lens</title>
+  <meta name="description" content="Maîtriser le Ghost HUD interactif sans vol de focus de OnlyFarm × PoE 2 Price Lens : paliers T1/T2, filtrage live, seuil Masquer sous et bandeau rouge Map Danger." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span class="sep">/</span>
+      <a href="index.html">Tutoriels</a><span class="sep">/</span>
+      <span>Ghost HUD</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Tuto 02 • Overlay en jeu</div>
+      <h1>Maîtriser le Ghost HUD sans quitter ta map.</h1>
+      <p class="tuto-lead">
+        Le Ghost HUD s’affiche près de ton curseur au moment du <span class="kbd">Ctrl+C</span>. Il reste interactif sans jamais voler le focus de Path of Exile 2 et met immédiatement en évidence les Waystones dangereuses.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-ok">Sans vol de focus</span>
+        <span class="badge badge-danger">Bandeau haut Map Danger</span>
+        <span class="badge badge-cyan">Filtres live synchronisés</span>
+      </div>
+    </section>
+
+    <div class="tuto-layout">
+      <div class="tuto-content">
+        <section id="activer">
+          <h2>1. Activer &amp; utiliser le Ghost HUD</h2>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Vérifie l’interrupteur Ghost HUD</h3>
+                <p>Dans la barre du haut de l’application principale, l’interrupteur <strong>Ghost HUD</strong> active/désactive l’overlay instantanément. Ce choix est mémorisé dans <code>.poe2_settings.json</code>.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Maintiens-le ouvert simplement en le survolant</h3>
+                <p>Par défaut, le bandeau disparaît après quelques secondes ou quand tu éloignes le curseur. Place la souris dessus pour le figer, faire défiler les annonces ou cocher des affixes.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Ferme-le d’un clic sur la croix <code>✕</code></h3>
+                <p>Aucun Alt-Tab requis : clique sur <code>✕</code> en haut à droite du bandeau pour reprendre instantanément ta partie.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="danger">
+          <h2>2. Bandeau rouge <code>⛔ MAP DANGER</code> en haut du HUD</h2>
+          <p>Dès que tu copies une Waystone contenant un mod configuré en <strong>Danger</strong> dans <strong>Map Check</strong>, le Ghost HUD change immédiatement de bordure (rouge épais), affiche un bandeau prioritaire tout en haut avant même la fin de la requête Trade2, et joue le son d’alerte PoE choisi.</p>
+          <div class="hud-danger-preview">
+            <div class="hud-danger-top">
+              <strong>⛔ MAP DANGER • WAYSTONE T15</strong>
+              <span>-% Résistances max. • -% Récupération</span>
+            </div>
+            <div class="hud-danger-body">
+              <div>
+                <div style="color: var(--gold); font-weight: 600;">Pierre de voie (palier 15)</div>
+                <div style="color: var(--muted); font-size: 0.76rem;">Son joué : Gong Vaal (PoE)</div>
+              </div>
+              <span class="badge badge-danger">Ne pas lancer</span>
+            </div>
+          </div>
+          <div class="callout pink">
+            <div class="callout-title">Configurer les mods &amp; le son</div>
+            <p>Tu peux personnaliser les 15 règles et choisir ton son PoE (Gong Vaal, Carillon Loot Filter, Cor Abyssal ou ton <code>.wav</code>) dans <a href="map-check.html" style="color: var(--cyan);">le tuto Map Check →</a></p>
+          </div>
+        </section>
+
+        <section id="filtres">
+          <h2>3. Affixes T1/T2 &amp; filtrage live</h2>
+          <p>Sur un équipement copié avec <span class="kbd">Ctrl+Alt+C</span>, le HUD colore automatiquement les paliers (<code>T1</code> / <code>T2</code>), le badge <code>iLvl</code> (or à partir d’ilvl 81), les préfixes/suffixes libres et les insights 0-quota (onctions, extraction de runes, drops de boss).</p>
+          <ul class="clean-list">
+            <li>Coche ou décoche directement une ligne d’affixe dans le HUD pour relancer une estimation ciblée.</li>
+            <li>Toutes les modifications sont synchronisées en temps réel avec l’onglet <strong>Estimation</strong>.</li>
+            <li>Les équivalents de devises s’affichent en compact (ex. <code>1,8x div • ≈ 42x chaos</code>) avec les icônes officielles.</li>
+          </ul>
+        </section>
+
+        <section id="seuil">
+          <h2>4. Le filtre <code>Masquer sous</code></h2>
+          <p>Idéal en mapping rapide pour éviter la pollution visuelle sur les objets sans valeur :</p>
+          <div class="panel">
+            <div class="panel-top"><strong>Masquer sous : 3 chaos</strong><span>Mode compact actif</span></div>
+            <div class="prow"><span>Objet estimé à 2,4 chaos</span><span class="val-muted">Sous le seuil &lt; 3x [chaos]</span></div>
+            <div class="prow"><span>Objet estimé à 3,0 chaos</span><span class="val-ok">Affichage complet normal</span></div>
+            <div class="prow"><span>Waystones &amp; Tablettes</span><span class="val-cyan">Toujours affichées (exemptées)</span></div>
+          </div>
+          <p>Le seuil convertit automatiquement toutes les devises majeures et mineures via les taux actifs de la ligue.</p>
+        </section>
+      </div>
+
+      <aside class="toc" aria-label="Sommaire du tutoriel">
+        <div class="toc-title">Sur cette page</div>
+        <ul>
+          <li><a href="#activer">1. Activer &amp; maintenir ouvert</a></li>
+          <li><a href="#danger">2. Bandeau Map Danger</a></li>
+          <li><a href="#filtres">3. Affixes T1/T2 live</a></li>
+          <li><a href="#seuil">4. Filtre Masquer sous</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="tuto-pager">
+      <a class="pager-link" href="estimation-prix.html">
+        <span class="pager-dir">← Précédent</span>
+        <span class="pager-label">Tuto 01 • Estimation</span>
+      </a>
+      <a class="pager-link next" href="map-check.html">
+        <span class="pager-dir">Suivant →</span>
+        <span class="pager-label">Tuto 03 • Map Check &amp; Audio PoE</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </footer>
+</body>
+</html>

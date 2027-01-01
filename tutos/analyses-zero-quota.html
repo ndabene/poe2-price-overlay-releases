@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto Analyses 0-Quota (Runes, Onctions, Boss) — PoE 2 Price Lens</title>
+  <meta name="description" content="Comprendre les analyses 0-quota GGG de Price Lens v1.0.0 : extraction de Runes et Noyaux d’âme, coût d’onction d’amulette, drops de boss et liens externes." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span class="sep">/</span>
+      <a href="index.html">Tutoriels</a><span class="sep">/</span>
+      <span>Analyses 0-Quota</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Tuto 07 • Insights instantanés</div>
+      <h1>Runes, Onctions, Drops Boss &amp; Liens externes.</h1>
+      <p class="tuto-lead">
+        À chaque scan d’objet, Price Lens calcule en local des informations précieuses sans consommer le moindre appel API GGG : valeur des runes enchâssées, coût d’onction d’amulette, table de drops de boss et raccourcis vers les sites de référence PoE 2.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-ok">0 requête GGG</span>
+        <span class="badge badge-gold">Local + taux Alva</span>
+        <span class="badge badge-cyan">PoE2DB • Wiki • CoE</span>
+      </div>
+    </section>
+
+    <div class="tuto-layout">
+      <div class="tuto-content">
+        <section id="extraction">
+          <h2>1. Extraction de Runes &amp; Noyaux d’âme</h2>
+          <p>Si un objet scanné possède des runes ou noyaux d’âme enchâssés (et n’est pas <code>Mirrored</code>), Price Lens compare la valeur des composants aux cours OnlyFarm / <code>poe2scout</code> pour signaler si l’extraction mérite le coup d’œil.</p>
+          <div class="callout ok">
+            <div class="callout-title">Protection Mirrored</div>
+            <p>Les objets <code>Mirrored</code> bloquent automatiquement l’alerte d’extraction pour éviter toute fausse bonne affaire.</p>
+          </div>
+        </section>
+
+        <section id="onction">
+          <h2>2. Coût d’onction d’une amulette</h2>
+          <p>Quand tu copies une amulette portant un enchantement d’onction, Price Lens décode automatiquement les Émotions liquides requises et affiche le coût total estimé avec les taux actuels de la ligue.</p>
+        </section>
+
+        <section id="boss">
+          <h2>3. Drops de boss liés</h2>
+          <p>Sur les fragments, invitations et uniques emblématiques (11 groupes de boss référencés), un encart dédié liste les loots notables associés au même boss pour situer instantanément l’intérêt de la run.</p>
+        </section>
+
+        <section id="liens">
+          <h2>4. Liens externes contextuels en 1 clic</h2>
+          <p>Sous l’en-tête de l’objet estimé, la rangée de liens rapides ouvre directement la bonne fiche :</p>
+          <ul class="clean-list">
+            <li><strong>PoE2DB :</strong> mods, plages de paliers et poids exacts de la base ou de l’unique.</li>
+            <li><strong>PoE2 Wiki :</strong> mécaniques détaillées, sources de drop et interactions.</li>
+            <li><strong>Craft of Exile :</strong> simulation de craft avancée.</li>
+            <li><strong>FilterBlade :</strong> accès rapide pour ajuster ton loot filter PoE 2.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="toc" aria-label="Sommaire du tutoriel">
+        <div class="toc-title">Sur cette page</div>
+        <ul>
+          <li><a href="#extraction">1. Extraction Runes / Noyaux</a></li>
+          <li><a href="#onction">2. Coût d’onction</a></li>
+          <li><a href="#boss">3. Drops de boss liés</a></li>
+          <li><a href="#liens">4. Liens externes</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="tuto-pager">
+      <a class="pager-link" href="economie-alva.html">
+        <span class="pager-dir">← Précédent</span>
+        <span class="pager-label">Tuto 06 • Économie &amp; Farm</span>
+      </a>
+      <a class="pager-link next" href="notes-xp.html">
+        <span class="pager-dir">Suivant →</span>
+        <span class="pager-label">Tuto 08 • Notes, XP &amp; Univers</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </footer>
+</body>
+</html>

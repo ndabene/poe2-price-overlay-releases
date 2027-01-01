@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto Estimation &amp; Anti-Price-Fix — PoE 2 Price Lens</title>
+  <meta name="description" content="Comment estimer précisément un objet dans Path of Exile 2 avec Price Lens v1.0.0, filtrer les faux prix et utiliser les options avancées Trade2." />
+  <link rel="icon" href="../assets/onlyfarm_logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tuto.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="brand" href="../index.html">
+        <img src="../assets/onlyfarm_logo.png" alt="OnlyFarm" width="24" height="24" />
+        <span>ONLYFARM <span class="sep">×</span> PRICE LENS</span>
+        <span class="ver-pill">v1.0.0</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html" class="active">Tutoriels</a>
+        <a href="https://github.com/ndabene/poe2-price-overlay-releases/releases" target="_blank" rel="noopener" class="hide-sm">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a><span class="sep">/</span>
+      <a href="index.html">Tutoriels</a><span class="sep">/</span>
+      <span>Estimation &amp; Anti-Price-Fix</span>
+    </div>
+
+    <section class="tuto-hero">
+      <div class="eyebrow">Tuto 01 • Core Pricing</div>
+      <h1>Estimer un objet &amp; éviter les faux prix.</h1>
+      <p class="tuto-lead">
+        Price Lens combine les taux réels <code>poe2scout</code> / OnlyFarm pour les devises et un moteur Trade2 inspiré d’Exiled Exchange 2 pour les équipements, avec fetch adaptatif jusqu’à 30 annonces et filtre anti-price-fix avancé.
+      </p>
+      <div class="tuto-meta">
+        <span class="badge badge-pink">≤ 2 POST max / objet</span>
+        <span class="badge badge-cyan">30 annonces auto</span>
+        <span class="badge badge-ok">12 devises Greater/Perfect</span>
+      </div>
+    </section>
+
+    <div class="tuto-layout">
+      <div class="tuto-content">
+        <section id="scan">
+          <h2>1. Bien copier l’objet : <span class="kbd">Ctrl+C</span> vs <span class="kbd">Ctrl+Alt+C</span></h2>
+          <p>Price Lens écoute uniquement le presse-papiers Windows (aucune lecture mémoire) avec un léger debounce de 320 ms pour éviter les doubles requêtes.</p>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Utilise <span class="kbd">Ctrl+C</span> pour les objets simples</h3>
+                <p>Parfait pour les monnaies, fragments, essences, runes, présages, gemmes, uniques courants, Waystones et Tablettes. Les objets empilables passent en priorité par <code>poe2scout</code> et OnlyFarm (0 quota GGG).</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Utilise <span class="kbd">Ctrl+Alt+C</span> pour les rares et bases de craft</h3>
+                <p>Ce raccourci PoE 2 ajoute les paliers d’affixes exacts. Par défaut, seuls les affixes <strong>T1 et T2</strong> (hors runes) sont cochés pour démarrer une recherche propre sans trop restreindre les résultats.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="confiance">
+          <h2>2. Lire le prix, la confiance et l’anti-price-fix</h2>
+          <div class="panel">
+            <div class="panel-top"><strong>Résultat type</strong><span>Fetch adaptatif • 27 annonces</span></div>
+            <div class="prow"><span>Fourchette filtrée</span><span class="val-ok">1,4 – 2,2 div</span></div>
+            <div class="prow"><span>Prix recommandé (médiane fraîche)</span><span class="val-gold">1,8 div (≈ 42 chaos)</span></div>
+            <div class="prow"><span>Vendeurs uniques retenus</span><span class="val-cyan">11 comptes (doublons marqués ×N)</span></div>
+            <div class="prow"><span>Alertes détectées</span><span class="val-danger">2 offres appâts / devises marginales</span></div>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Une offre par vendeur :</strong> si un même compte spamme 8 annonces basses, il est compté une seule fois (badge <code>×8</code>) pour ne pas fausser la médiane.</li>
+            <li><strong>Devises marginales suspectes :</strong> les annonces listées dans une devise inhabituelle pour masquer un appât déclenchent une alerte automatique et réduisent la confiance.</li>
+            <li><strong>Confiance vs Potentiel de vente :</strong> le score de confiance mesure la fiabilité des données. Sous <strong>50/100 (Indicatif)</strong>, vérifie manuellement les annonces avant de vendre.</li>
+            <li><strong>Statuts spéciaux :</strong> détection native <code>Mirrored</code> et <code>Sanctified</code>, normalisation Q20 endgame et calcul eDPS automatique pour les armes élémentaires.</li>
+          </ul>
+          <div class="callout warn">
+            <div class="callout-title">Règle d’or</div>
+            <p>Survole n’importe quelle annonce dans la liste pour afficher une infobulle complète : compte vendeur, ancienneté, implicites, explicites et runes enchâssées.</p>
+          </div>
+        </section>
+
+        <section id="trade-opts">
+          <h2>3. Options avancées dans <code>⚙ Trade</code></h2>
+          <p>Clique sur <strong>⚙ Trade</strong> dans la barre d’outils supérieure pour ouvrir le menu persistant des filtres Trade2 :</p>
+          <ul class="clean-list">
+            <li><strong>Statut des annonces :</strong> <code>En ligne / Instant</code>, <code>Instant Buyout</code> (securable), <code>En ligne (whisper)</code> ou <code>Tous (hors ligne)</code>.</li>
+            <li><strong>Regrouper par compte (<code>collapse</code>) :</strong> actif par défaut pour remonter davantage de vendeurs distincts dans les résultats GGG.</li>
+            <li><strong>Âge max :</strong> filtre les vieilles annonces oubliées (<code>&lt; 24 h</code>, <code>&lt; 3 j</code>, <code>&lt; 7 j</code>, <code>&lt; 14 j</code> ou tout âge).</li>
+            <li><strong>Devise forcée :</strong> restreint la recherche à <code>exalted</code>, <code>chaos</code>, <code>divine</code> ou <code>exalted_divine</code>.</li>
+          </ul>
+        </section>
+
+        <section id="bascules">
+          <h2>4. Bascules 1-clic &amp; filtres d’affixes fins</h2>
+          <p>Dans l’onglet <strong>Estimation</strong>, ajuste la recherche sans ouvrir le navigateur :</p>
+          <ul class="clean-list">
+            <li><strong>Base exacte ↔ Catégorie :</strong> élargit la recherche à toute la catégorie d’équipement (utile si ta base rare a peu d’offres).</li>
+            <li><strong>Objet complet ↔ Base nue :</strong> ignore les mods explicites pour ne comparer que la valeur nue de la base (ilvl, chasses, qualité).</li>
+            <li><strong>Avec runes ↔ Sans runes :</strong> exclut les bonus apportés par les runes enchâssées afin de ne pas surévaluer le prix.</li>
+            <li><strong>Seuil <code>Min</code> perso :</strong> clique sur la valeur d’un mod sélectionné pour saisir ton propre minimum.</li>
+            <li><strong>Préfixe / Suffixe libre :</strong> exige un emplacement libre si tu vends une base destinée au craft.</li>
+          </ul>
+        </section>
+
+        <section id="brut-fini">
+          <h2>5. Projection Brut → Fini &amp; jauge quota GGG</h2>
+          <p>Lorsqu’un objet peut être amélioré facilement (qualité 20 %, runes), clique sur le bouton d’estimation secondaire <strong>Brut → Fini</strong>. Ce calcul reste strictement à la demande afin de préserver ton quota API GGG.</p>
+          <div class="callout ok">
+            <div class="callout-title">Suivi rate-limit en temps réel</div>
+            <p>La pastille <strong>GGG OK</strong> dans la barre d’outils affiche l’état des 3 buckets indépendants (<code>search</code>, <code>exchange</code>, <code>fetch</code>). Le cache local de 5 min t’évite toute attente inutile sur les objets déjà scannés.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="toc" aria-label="Sommaire du tutoriel">
+        <div class="toc-title">Sur cette page</div>
+        <ul>
+          <li><a href="#scan">1. Ctrl+C vs Ctrl+Alt+C</a></li>
+          <li><a href="#confiance">2. Prix &amp; Anti-Price-Fix</a></li>
+          <li><a href="#trade-opts">3. Menu ⚙ Trade</a></li>
+          <li><a href="#bascules">4. Bascules 1-clic &amp; Min</a></li>
+          <li><a href="#brut-fini">5. Brut → Fini &amp; Quota</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="tuto-pager">
+      <a class="pager-link" href="index.html">
+        <span class="pager-dir">← Retour</span>
+        <span class="pager-label">Hub des tutoriels</span>
+      </a>
+      <a class="pager-link next" href="ghost-hud.html">
+        <span class="pager-dir">Suivant →</span>
+        <span class="pager-label">Tuto 02 • Ghost HUD</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <span>OnlyFarm × PoE 2 Price Lens v1.0.0 — projet communautaire indépendant de Grinding Gear Games.</span>
+    <div class="footer-links">
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </footer>
+</body>
+</html>
